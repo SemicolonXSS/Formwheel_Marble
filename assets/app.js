@@ -7,9 +7,9 @@ const FINISH_MIN=100, FINISH_MAX=CANVAS_H-10;
 
 let currentMap="classic",balls=[],running=false,last=0,gameSpeed=1,editorTool="wall",editorWalls=[],selectedIndex=-1,explosions=[],startCount=0;
 let racePhase="ready",countdownValue=0,countdownTimer=null,raceStartedAt=0,raceElapsed=0,finishOrder=[],audioCtx=null;
-let customMaps={};
-try{ customMaps=JSON.parse(localStorage.getItem("formwheel_marble_maps")||"{}"); }catch(e){ customMaps={}; }
-function saveMapsToStorage(){ try{ localStorage.setItem("formwheel_marble_maps",JSON.stringify(customMaps)); }catch(e){} }
+let customMaps=Object.create(null);
+try{ const saved=JSON.parse(localStorage.getItem("formwheel_marble_maps")||"{}"); if(saved&&typeof saved==="object"&&!Array.isArray(saved)) for(const [key,value] of Object.entries(saved)){if(Array.isArray(value)||Array.isArray(value?.walls))customMaps[key]=value;} }catch(e){}
+function saveMapsToStorage(){ try{ localStorage.setItem("formwheel_marble_maps",JSON.stringify(customMaps)); return true; }catch(e){return false;} }
 const FIXED_MS=1000/60;let simulationAccumulator=0,randomState=1;
 function seededRandom(){randomState=(Math.imul(randomState,1664525)+1013904223)>>>0;return randomState/4294967296;}
 function validateSharedMap(obj){
@@ -765,7 +765,7 @@ ecanvas.addEventListener("click",e=>{
 function clearEditor(){editorWalls=[];selectedIndex=-1;updateSelPanel();drawEditor()}
 function saveCustomMap(){
 let name=document.getElementById("mapTitle").value.trim()||"내 맵";if(name.length>40)name=name.slice(0,40);
-customMaps[name]={walls:cloneMap(editorWalls),finishY:FINISH_Y};saveMapsToStorage();closeEditor();currentMap="custom:"+name;document.getElementById("mapName").textContent=name;document.querySelectorAll(".mapBtn").forEach(x=>x.classList.remove("active"));draw();updateMapPreview(editorWalls,FINISH_Y,name);setBox("syntaxSuccess",`"${name}" 맵을 저장했습니다.`,true);
+const previous=customMaps[name];customMaps[name]={walls:cloneMap(editorWalls),finishY:FINISH_Y};if(!saveMapsToStorage()){if(previous===undefined)delete customMaps[name];else customMaps[name]=previous;alert("맵 저장 실패: 브라우저 저장 공간을 확인해 주세요.");return;}closeEditor();currentMap="custom:"+name;document.getElementById("mapName").textContent=name;document.querySelectorAll(".mapBtn").forEach(x=>x.classList.remove("active"));draw();updateMapPreview(editorWalls,FINISH_Y,name);setBox("syntaxSuccess",`"${name}" 맵을 저장했습니다.`,true);
 }
 function openSaved(){
  let box=document.getElementById("savedList");box.innerHTML="";
@@ -778,7 +778,7 @@ function openSaved(){
   let row=document.createElement("span");
   let use=document.createElement("button");use.textContent="사용";use.onclick=()=>{currentMap="custom:"+k;FINISH_Y=getFinishForMap();document.getElementById("mapName").textContent=k;closeSaved();draw();updateMapPreview(currentMapData(),FINISH_Y,k)};
   let edit=document.createElement("button");edit.textContent="수정";edit.onclick=()=>{editCustomMap(k)};
-  let del=document.createElement("button");del.textContent="삭제";del.className="danger";del.onclick=()=>{delete customMaps[k];saveMapsToStorage();openSaved()};
+  let del=document.createElement("button");del.textContent="삭제";del.className="danger";del.onclick=()=>{if(!confirm(`"${k}" 맵을 삭제할까요?`))return;const previous=customMaps[k];delete customMaps[k];if(!saveMapsToStorage()){customMaps[k]=previous;alert("맵 삭제를 저장하지 못했습니다.");return;}openSaved()};
   row.append(use,edit,del);div.append(row);box.append(div);
  });
  document.getElementById("savedModal").classList.add("show");
