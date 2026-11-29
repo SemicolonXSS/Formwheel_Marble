@@ -155,7 +155,7 @@ function parseNames(){
  while((m=re.exec(text))){
    let raw=m[1].trim(), parts=raw.match(/^(.*?)-(\d+)$/), name=raw, n=1;
    if(parts){name=parts[1].trim();n=Math.max(1,Math.min(100,parseInt(parts[2],10)))}
-   if(name) for(let i=0;i<n && arr.length<300;i++) arr.push({name:name.slice(0,32),id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random())});
+   if(name) for(let i=0;i<n && arr.length<300;i++) arr.push({name:name.slice(0,32),id:(globalThis.crypto?.randomUUID?crypto.randomUUID():String(Date.now())+Math.random())});
  }
  document.getElementById("count").textContent=arr.length+" / 300";
  return arr;
@@ -457,6 +457,7 @@ function quickSaveCurrentMap(){
  setBox('syntaxSuccess',`"${name}" 맵을 저장했습니다. 저장 맵에서 바로 사용할 수 있어요.`,true);
 }
 function startGame(){
+ if(running||countdownTimer!==null)return;
  clearInterval(countdownTimer);countdownTimer=null;
  let people=parseNames();
  if(!people.length){alert("참가자를 먼저 입력해주세요.");return}
@@ -490,7 +491,7 @@ function showResult(){
  const winner=finishOrder.find(b=>b.state==="finish");
  document.getElementById("winner").textContent=winner?winner.name:"생존자 없음";
  document.getElementById("resultSub").textContent=winner?`1위 · ${winner.time.toFixed(2)}초`:`전원이 탈락했습니다.`;
- const all=[...finishOrder,...balls.filter(b=>b.state==="dead")];
+ const all=[...finishOrder.filter(b=>b.state==="finish"),...new Set([...finishOrder.filter(b=>b.state!=="finish"),...balls.filter(b=>b.state==="dead")])];
  const rank=document.getElementById("rankList");rank.innerHTML="";
  all.forEach((b,i)=>{
    const div=document.createElement("div");div.className="rankItem"+(i===0?" first":"");
@@ -500,6 +501,7 @@ function showResult(){
  });
  const raceBadges=[["first","🎱 첫 레이스"],["party","🎉 10구슬 대회"],["mega","🏟️ 50구슬 대회"],["speed","⚡ 15초 이내 결승"]];
  let awards={};try{awards=JSON.parse(localStorage.getItem("fw_marble_awards_v1")||"{}")}catch{}
+ if(!awards||typeof awards!=="object"||Array.isArray(awards))awards={};
  awards.first=true;if(startCount>=10)awards.party=true;if(startCount>=50)awards.mega=true;if(winner&&winner.time<=15)awards.speed=true;
  try{localStorage.setItem("fw_marble_awards_v1",JSON.stringify(awards))}catch{}
  let shelf=document.getElementById("marbleAwards");if(!shelf){shelf=document.createElement("p");shelf.id="marbleAwards";shelf.setAttribute("role","status");shelf.style.cssText="line-height:2;margin-top:12px;font-weight:700";document.getElementById("result").appendChild(shelf)}
