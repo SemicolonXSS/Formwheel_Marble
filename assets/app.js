@@ -149,26 +149,48 @@ function genChaos(){
 
 const baseMaps={classic:genClassic(),maze:genMaze(),chaos:genChaos()};
 
-function parseNames(){
- let text=document.getElementById("names").value;
- let arr=[], re=/\[([^\]\n]+)\]/g,m;
+function collectRoster(text){
+ const entries=[],re=/\[([^\]\n]+)\]/g;let m,total=0,clamped=false,truncated=false;
  while((m=re.exec(text))){
-   let raw=m[1].trim(), parts=raw.match(/^(.*?)-(\d+)$/), name=raw, n=1;
-   if(parts){name=parts[1].trim();n=Math.max(1,Math.min(100,parseInt(parts[2],10)))}
-   if(name) for(let i=0;i<n && arr.length<300;i++) arr.push({name:name.slice(0,32),id:(globalThis.crypto?.randomUUID?crypto.randomUUID():String(Date.now())+Math.random())});
+  const raw=m[1].trim(),parts=raw.match(/^(.*?)-(\d+)$/),name=(parts?parts[1]:raw).trim();
+  if(!name)continue;
+  const requested=parts?Number(parts[2]):1,n=Math.max(1,Math.min(100,requested));
+  if(n!==requested||name.length>32)clamped=true;
+  const count=Math.min(n,300-total);
+  if(count<n)truncated=true;
+  if(count>0){entries.push({name:name.slice(0,32),count});total+=count;}
  }
- document.getElementById("count").textContent=arr.length+" / 300";
+ const outside=text.replace(/\[[^\]\n]+\]/g,"").replace(/[\s,;]+/g,"");
+ return {entries,total,clamped,truncated,invalid:outside.length>0};
+}
+function updateRosterPreview(){
+ const roster=collectRoster(document.getElementById("names").value);
+ document.getElementById("count").textContent=roster.total+" / 300";
+ const preview=document.getElementById("rosterPreview");
+ if(preview){
+  const items=roster.entries.slice(0,12).map(e=>e.name+" × "+e.count);
+  if(roster.entries.length>12)items.push("외 "+(roster.entries.length-12)+"개 그룹");
+  const notes=[];if(roster.invalid)notes.push("대괄호 밖의 문자는 제외됩니다.");
+  if(roster.clamped)notes.push("그룹당 1~100개, 이름 32자 제한이 적용됩니다.");
+  if(roster.truncated)notes.push("전체 300개 한도가 적용됩니다.");
+  preview.textContent=(items.length?items.join(" · "):"참가자 이름을 입력하세요.")+(notes.length?" / "+notes.join(" "):"");
+ }
+ return roster;
+}
+function parseNames(){
+ const roster=updateRosterPreview(),arr=[];
+ for(const entry of roster.entries)for(let i=0;i<entry.count;i++)arr.push({name:entry.name,id:(globalThis.crypto?.randomUUID?crypto.randomUUID():String(Date.now())+Math.random())});
  return arr;
 }
 function applyNames(){
- parseNames();
+ updateRosterPreview();
  let el=document.getElementById("count");
  el.style.color="#7b61ff";
  setTimeout(()=>{el.style.color="";},400);
 }
 function sample(){document.getElementById("names").value="[기생충-3], [전랑], [어벤져스-5], [타이타닉-2]";applyNames()}
 function clearNames(){document.getElementById("names").value="";applyNames()}
-document.getElementById("names").addEventListener("input",parseNames);
+document.getElementById("names").addEventListener("input",updateRosterPreview);
 
 document.querySelectorAll(".mapBtn").forEach(b=>b.onclick=()=>{
 document.querySelectorAll(".mapBtn").forEach(x=>x.classList.remove("active"));
