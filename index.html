@@ -30,7 +30,7 @@
 <div class="card">
 <h2>참가자</h2>
 <textarea aria-label="참가자 이름 목록" id="names" placeholder="[기생충-3], [전랑], [어벤져스-5]"></textarea>
-<div class="help">대괄호로 구분하세요. <b>[이름-숫자]</b>는 해당 구슬을 숫자만큼 생성하고, 숫자가 없으면 1개입니다.</div>
+<p id="rosterPreview" role="status" style="overflow-wrap:anywhere;font-size:14px;line-height:1.6"></p><div class="help">대괄호로 구분하세요. <b>[이름-숫자]</b>는 해당 구슬을 숫자만큼 생성하고, 숫자가 없으면 1개입니다.</div>
 <div class="row" style="margin-top:12px">
 <button class="primary" onclick="applyNames()">입력</button>
 <button onclick="sample()">예시 입력</button>
@@ -201,7 +201,7 @@
 </div>
 </div>
 
-<script src="./assets/app.js?v=20261129-project70"></script>
+<script src="./assets/app.js?v=20261219-roster-preview"></script>
 <script>document.getElementById('exportRace').onclick=()=>{const text=[document.getElementById('winner').textContent,document.getElementById('resultSub').textContent,...Array.from(document.querySelectorAll('#rankList .rankItem'),row=>Array.from(row.children,x=>x.textContent).join(' · '))].join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='marble-results.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};</script><script type="module" src="https://semicolonxss.github.io/Formwheel/assets/live-presence.js?v=20261017-duration"></script>
 
 <style>#seran-kit{max-width:820px;margin:20px auto;padding:0 16px;font:14px/1.6 system-ui;color:#27334a}#seran-kit details{background:#f8f9ff;border:1px solid #d7ddec;border-radius:14px;padding:14px}#seran-kit summary{cursor:pointer;font-weight:800}#seran-kit button{margin:4px;padding:9px;border:1px solid #b5c0dc;background:white;color:#263145;border-radius:9px;cursor:pointer}#seran-kit button:focus-visible,#seran-kit summary:focus-visible{outline:3px solid #596dca}</style>
