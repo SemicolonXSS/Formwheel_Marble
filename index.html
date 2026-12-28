@@ -17,6 +17,39 @@
 <meta name="description" content="한 기기에서 여러 구슬을 굴려 순위를 겨루는 오프라인 레이스. 현재 베타 테스팅 중입니다.">
 <link rel="canonical" href="https://semicolonxss.github.io/Formwheel_Marble/">
 <meta property="og:url" content="https://semicolonxss.github.io/Formwheel_Marble/">
+<style id="fw-arcade-polish-20261228">
+/* Default arcade design only. Equipped Formwheel themes, app state and game rules are unchanged. */
+body:not([data-fw-global-theme]){--arc-bg:#22142f;--arc-panel:#31213f;--arc-inset:#422d50;--arc-line:#745d83;--arc-text:#fbf4ff;--arc-muted:#d7c8e0;--arc-accent:#6fe4d1;--arc-action-text:#143d33;--arc-soft:#352740;--arc-danger:#ff98a5;background-color:var(--arc-bg);background-image:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--arc-accent) 12%,transparent),transparent 42%),radial-gradient(ellipse at 95% 7%,color-mix(in srgb,var(--arc-accent) 8%,transparent),transparent 32%);color:var(--arc-text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",system-ui,sans-serif;font-kerning:normal}
+body:not([data-fw-global-theme]) :is(.card,.panel,.menu-card,.mode-card){min-width:0;border:1px solid var(--arc-line);border-radius:20px;background-color:var(--arc-panel);color:var(--arc-text);box-shadow:0 12px 34px #00000016}
+body:not([data-fw-global-theme]) :is(h1,h2,h3){letter-spacing:-.04em;line-height:1.22;overflow-wrap:anywhere}
+body:not([data-fw-global-theme]) :is(.logo,.home,.fw-footer){color:var(--arc-muted)}
+body:not([data-fw-global-theme]) :is(.home,.secondary,.smallBtn,.settingsOpen,.mode-option){background:var(--arc-inset);color:var(--arc-text);border:1px solid var(--arc-line)}
+body:not([data-fw-global-theme]) :is(.primary,button.btn.primary){background:var(--arc-accent);color:var(--arc-action-text);border:1px solid transparent;font-weight:850}
+body:not([data-fw-global-theme]) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea){background:var(--arc-panel);color:var(--arc-text);border-color:var(--arc-line);min-width:0;max-width:100%}
+body:not([data-fw-global-theme]) :is(input,textarea)::placeholder{color:var(--arc-muted);opacity:.85}
+body:not([data-fw-global-theme]) :is(button,a,input,select,textarea):focus-visible{outline:3px solid var(--arc-accent);outline-offset:3px}
+body:not([data-fw-global-theme]) :is(button,select,input){font-variant-numeric:tabular-nums}
+body:not([data-fw-global-theme]) :is(.fw-footer){border-color:var(--arc-line)}
+body:not([data-fw-global-theme]) #seran-kit{color:#263145}
+body:not([data-fw-global-theme]) #seran-kit button{color:#263145}
+
+body:not([data-fw-global-theme]) header{background:#2e213e;border-color:#68527e}
+body:not([data-fw-global-theme]) .hero{padding:20px 8px;background:radial-gradient(ellipse at 50% 0,#66e7dc1e,transparent 65%);border:1px solid #68527e;border-radius:22px}
+body:not([data-fw-global-theme]) .hero h1{color:#bdf8f0;letter-spacing:-.06em}
+body:not([data-fw-global-theme]) :is(.hero p,.help,.mapInfo,.resultSmall,.rankState){color:var(--arc-muted)}
+body:not([data-fw-global-theme]) .mapBtn.active{background:#347b77;color:#f3fffd;border:2px solid #6fe4d1}
+body:not([data-fw-global-theme]) :is(.mapPreview,.syntaxBox,.stat,.result){background:#302043;color:var(--arc-text);border-color:#745d83}
+body:not([data-fw-global-theme]) .syntaxBox code{background:#231831;color:#ece0f7;border-color:#745d83}
+body:not([data-fw-global-theme]) .rankItem{border-color:#765f84}
+body:not([data-fw-global-theme]) .rankNum,body:not([data-fw-global-theme]) .stat b{color:#f4edff}
+body:not([data-fw-global-theme]) .rankItem.first .rankNum{color:#ffe08c}
+body:not([data-fw-global-theme]) .stat{color:#d7c8e0}
+body:not([data-fw-global-theme]) .stage{border:1px solid #786090;border-radius:18px}
+body:not([data-fw-global-theme]) .result{box-shadow:0 18px 52px #0b0919be}
+
+@media(max-width:600px){body:not([data-fw-global-theme]) :is(.card,.panel,.menu-card,.mode-card){border-radius:16px}body:not([data-fw-global-theme]) :is(.hero h1,.intro h1){overflow-wrap:anywhere}body:not([data-fw-global-theme]) :is(.row,.actions,.toolbar){min-width:0}body:not([data-fw-global-theme]) :is(.roomcode,.room-code,.roomCode){letter-spacing:clamp(2px,1vw,5px)}}
+@media(prefers-reduced-motion:reduce){body:not([data-fw-global-theme]) :is(.mode-card,.menu-card,.upgrade){transition:none}body:not([data-fw-global-theme]) :is(.mode-card,.menu-card,.upgrade):hover{transform:none}}
+</style>
 </head>
 <body><div id="fw-battle-entry" style="position:relative;z-index:999;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px;padding:12px;background:#eef2ff;border:2px solid #a4b3ed;border-radius:14px;font-family:system-ui,sans-serif"><b style="color:#25376e">🎮 게임 모드</b><span style="padding:10px;color:#25376e">👤 일반</span><a href="./battle.html" style="display:inline-block;padding:11px 16px;border-radius:10px;background:#445bcc;color:#fff;text-decoration:none;font-weight:800">⚔️ 배틀 모드 →</a></div>
 <header>
