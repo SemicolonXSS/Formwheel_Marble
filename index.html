@@ -71,6 +71,33 @@ body:not([data-fw-global-theme]) #fw-battle-entry{background:#392346!important;b
 body:not([data-fw-global-theme]) #fw-battle-entry :is(b,span){color:#fce8f8!important}
 body:not([data-fw-global-theme]) #fw-battle-entry a{background:var(--marble-pink)!important;color:#35182e!important}
 </style>
+<style id="fw-grid-inspired-layout-20261229">
+/* GRID-inspired project-specific play hierarchy. Layout only; default palette, modes, mechanics and records preserved. */
+body:not([data-fw-global-theme]) .wrap{max-width:1320px;padding:clamp(9px,2vw,22px)}
+body:not([data-fw-global-theme]) .hero{margin:7px 0 13px;text-align:left;padding:14px 18px;border-left:5px solid var(--marble-pink)}
+body:not([data-fw-global-theme]) .hero h1{margin:0 0 5px;font-size:clamp(27px,4vw,39px)}
+body:not([data-fw-global-theme]) .hero .marble-jumps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}body:not([data-fw-global-theme]) .hero .marble-jumps a{border:1px solid #9572a4;background:#49315a;color:#fcf3ff;border-radius:10px;padding:8px 11px;text-decoration:none;font-weight:750}body:not([data-fw-global-theme]) .grid{grid-template-columns:minmax(280px,.8fr) minmax(0,1.55fr);gap:13px}
+body:not([data-fw-global-theme]) .grid>section{min-width:0}
+body:not([data-fw-global-theme]) .grid .card{padding:clamp(13px,2vw,19px)}
+body:not([data-fw-global-theme]) .grid>section> .card:nth-of-type(n+2){margin-top:10px!important}
+body:not([data-fw-global-theme]) .grid .card h2{margin:0 0 9px;font-size:clamp(17px,3vw,22px)}
+body:not([data-fw-global-theme]) #names{min-height:100px}
+body:not([data-fw-global-theme]) #rosterPreview{padding:8px 10px;background:#241b30;border-radius:10px;margin:8px 0}
+body:not([data-fw-global-theme]) .mapBtns{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+body:not([data-fw-global-theme]) .mapBtns button{min-height:45px;padding:8px 3px;overflow-wrap:anywhere}
+body:not([data-fw-global-theme]) .customMapArea .row{gap:6px}
+body:not([data-fw-global-theme]) .customMapArea .row button{min-height:40px;font-size:12px;padding:7px 9px}
+body:not([data-fw-global-theme]) .speedBtns button{min-height:38px}
+body:not([data-fw-global-theme]) .grid>section:nth-child(2).card{border-top:4px solid var(--marble-pink);padding:9px}
+body:not([data-fw-global-theme]) .stage{margin:auto;border-radius:15px;overflow:hidden}
+body:not([data-fw-global-theme]) .grid .stats{gap:6px}
+body:not([data-fw-global-theme]) .grid .stat{font-variant-numeric:tabular-nums;padding:9px}
+body:not([data-fw-global-theme]) :is(.grid button[onclick="startGame()"],.grid button[onclick="resetGame()"]){min-height:48px}
+body:not([data-fw-global-theme]) .modalBox{padding:clamp(12px,2vw,22px)}
+body:not([data-fw-global-theme]) .editorTools button{min-height:40px}
+@media(max-width:800px){body:not([data-fw-global-theme]) .grid{grid-template-columns:1fr;gap:9px}body:not([data-fw-global-theme]) .grid .card{padding:11px}body:not([data-fw-global-theme]) .grid>section:nth-child(2).card{padding:7px}body:not([data-fw-global-theme]) .mapBtns{grid-template-columns:repeat(3,minmax(0,1fr))}body:not([data-fw-global-theme]) .hero{padding:10px}body:not([data-fw-global-theme]) .stage canvas{min-height:0}body:not([data-fw-global-theme]) .row button{min-height:40px}}
+body:not([data-fw-global-theme]) header .fw-hub-wheel{color:#f3e8fa!important}
+</style>
 </head>
 <body><div id="fw-battle-entry" style="position:relative;z-index:999;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px;padding:12px;background:#eef2ff;border:2px solid #a4b3ed;border-radius:14px;font-family:system-ui,sans-serif"><b style="color:#25376e">🎮 게임 모드</b><span style="padding:10px;color:#25376e">👤 일반</span><a href="./battle.html" style="display:inline-block;padding:11px 16px;border-radius:10px;background:#445bcc;color:#fff;text-decoration:none;font-weight:800">⚔️ 배틀 모드 →</a></div>
 <header>
@@ -81,6 +108,7 @@ body:not([data-fw-global-theme]) #fw-battle-entry a{background:var(--marble-pink
 <section class="hero">
 <h1>🎱 FormWheel Marble</h1>
 <p>구슬들이 맵을 달리고, 결승선에 가장 먼저 도착한 구슬이 우승합니다.</p>
+<nav class="marble-jumps" aria-label="Marble 빠른 이동"><a href="#marble-race-settings">⚙ 경기 설정</a><a href="#game">🎱 경기장 보기</a></nav>
 </section>
 
 <div class="grid">
@@ -140,7 +168,7 @@ body:not([data-fw-global-theme]) #fw-battle-entry a{background:var(--marble-pink
 </div>
 </div>
 
-<div class="card" style="margin-top:18px">
+<div class="card" id="marble-race-settings" style="margin-top:18px">
 <h2>게임 설정</h2>
 <label>재현 시드 <input id="raceSeed" type="number" value="1" min="1" max="4294967295" style="width:130px"></label><div class="speedRow"><span style="font-size:13px;font-weight:800;color:#555">게임 배속</span><div id="speedBtns" class="speedBtns">
 <button data-speed="0.5" onclick="setGameSpeed(0.5)">0.5x</button>
